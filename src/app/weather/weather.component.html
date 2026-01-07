@@ -1,0 +1,41 @@
+<div class="app-container">
+  <div class="weather-card">
+    <h2 class="title">🌤️ Weather App</h2>
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Enter city name"
+        [(ngModel)]="city"
+      />
+      <button (click)="searchWeather()">Search</button>
+    </div>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <div class="weather-info" *ngIf="weatherData">
+      <h3 class="city-name">{{ weatherData.name }}</h3>
+
+      <p class="temp">
+        {{ weatherData.main.temp }}°C
+      </p>
+
+      <p class="condition">
+        {{ weatherData.weather[0].description | titlecase }}
+      </p>
+
+      <div class="details">
+        <div>
+          <span>💧</span>
+          <p>{{ weatherData.main.humidity }}%</p>
+          <small>Humidity</small>
+        </div>
+        <div>
+          <span>🌬️</span>
+          <p>{{ weatherData.wind.speed }} m/s</p>
+          <small>Wind</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
